@@ -27,6 +27,9 @@ struct CombatSnapshotRow
     // Unique per combat encounter within this session.
     uint64_t combatID;
 
+    // "Arena" while a visit of the Combat Randomizer is on (from "Start" until "Return"), "Non-Arena" otherwise.
+    std::string combatType;
+
     // Unique per written snapshot within the current combat. Resets whenever a new combat begins.
     uint64_t snapshotID;
 

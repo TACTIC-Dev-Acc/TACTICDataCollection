@@ -12,6 +12,7 @@
 #include "Hooks/EnemyMarkerHook.h"
 #include "Hooks/ParalysisBlockHook.h"
 
+#include "Managers/ArenaSession.h"
 #include "Managers/ActorContextManager.h"
 #include "Managers/ActorStateManager.h"
 #include "Managers/AngleManager.h"
@@ -43,6 +44,7 @@ static uint64_t GenerateSessionID()
 // SessionID never changes until the game closes and relaunches
 static const uint64_t g_sessionID = GenerateSessionID();
 
+// Returns the session ID for this game launch instance
 uint64_t GetSessionID() { return g_sessionID; }
 
 // Identifier for the current combat
@@ -54,7 +56,14 @@ static bool g_startNewCombat = true;
 // Defines whether the player is in combat or not
 static bool g_inCombat = false;
 
+// Returns true if the player is in combat
 bool IsCollectingCombat() { return g_inCombat; }
+
+// Whether data is being actively collected from a fight
+static bool g_dataIsBeingCollected = false;
+
+// Returns true if data is being actively collected from a fight
+bool IsDataBeingCollected() { return g_dataIsBeingCollected; }
 
 // Player fully-detected
 static bool g_wasFullyDetected = false;
@@ -101,6 +110,7 @@ static std::string DescribeSkippedHeartbeats()
     return skipped;
 }
 
+// Logs the end of combat
 static void LogCombatEnd(std::string_view reason)
 {
     if (g_combatLog.snapshots == 0 and g_combatLog.skippedHeartbeats.empty())
@@ -116,6 +126,7 @@ static void LogCombatEnd(std::string_view reason)
     g_combatLog = {};
 }
 
+// Called every frame while the player is in combat, to detect when the combat ends because the red-dot list emptied
 void TickCombatEnd(float dt)
 {
     // Time spent in a menu doesn't count toward the empty-dot-list timer   
@@ -136,16 +147,19 @@ void TickCombatEnd(float dt)
 
     LogCombatEnd("no enemy markers");
 
+    g_dataIsBeingCollected = false;
     g_inCombat = false;
     g_markersSeenThisCombat = false;
     g_secondsWithoutMarkers = 0.0f;
     ResetCombatState();
 }
 
+// Resets combat tracking
 void ResetCombatTracking()
 {
     LogCombatEnd("tracking reset");
 
+    g_dataIsBeingCollected = false;
     g_inCombat = false;
     g_markersSeenThisCombat = false;
     g_secondsWithoutMarkers = 0.0f;
@@ -161,22 +175,20 @@ static double g_gameTimeSeconds = 0.0;
 // Time since the last snapshot was captured. Any snapshot restarts it
 static float g_secondsSinceLastSnapshot = 0.0f;
 
+// Returns the unpaused game time in milliseconds since the session started
 static uint64_t GetGameTimeMs() { return static_cast<uint64_t>(g_gameTimeSeconds * 1000.0); }
 
+// Called every frame to advance the unpaused game time and the snapshot timer
 void TickSnapshotClock(float dt)
 {
     if (IsGamePaused()) return;
     g_gameTimeSeconds += dt;
-
-    // Advanced at the start of the frame, so a snapshot captured later this frame restarts it from 0
-    // and the next heartbeat is a full interval later
     g_secondsSinceLastSnapshot += dt;
 }
 
+// Logs the current collection status
 void LogCollectionStatus(bool modActive)
 {
-    // The skip counts are for the combat that is still open. A combat the game keeps flagging while no enemy can see the player can stay open for minutes
-    // and only gets its summary when it ends, so without them the log wouldn't say why nothing is being written
     SKSE::log::info("[Status] mod={} inCombat={} combatID={} sessionSnapshots={} sessionRows={} csvOpen={} paralysisBlocked={} openCombatSkips=[{}]",
         modActive ? "active" : "dormant", g_inCombat, g_combatID, g_sessionSnapshots, g_sessionRows, CSVWriter::GetSingleton()->IsOpen(),
         ParalysisBlockHook::GetBlockedCount(), DescribeSkippedHeartbeats());
@@ -240,6 +252,7 @@ static SelfResourceSample SampleResources(RE::PlayerCharacter* self)
     return sample;
 }
 
+// Updates the previous and current resource samples for the player
 void TickResourceHistory()
 {
     auto* self = RE::PlayerCharacter::GetSingleton();
@@ -263,6 +276,7 @@ static SelfCombatStateSample SampleCombatState(RE::PlayerCharacter* self)
     return sample;
 }
 
+// Updates the previous and current combat-state samples for the player
 void TickCombatStateHistory()
 {
     auto* self = RE::PlayerCharacter::GetSingleton();
@@ -282,10 +296,7 @@ static std::unordered_set<RE::FormID> g_trackedEnemies;
 // The enemy picked as the movement frame when the player has no HUD target, kept while it stays visible so the frame doesn't flip between snapshots
 static RE::FormID g_fallbackTargetFormID = 0;
 
-// The enemy the movement frame ("forward", the clearance and drop rays) points at: the player's HUD target or, without one, the nearest visible enemy.
-// The NPC always has a combat target, so the player's frame always needs one too. A fallback is only a reference direction, not something the player chose:
-// the rows say so in TargetSource, and its health and strength stay unknown because only the HUD shows those.
-// Returns 0 when there's neither a HUD target nor a visible enemy.
+// Picks a target for the current snapshot: HUD target or nearest visible enemy
 static RE::FormID ChooseFrameTarget(const std::vector<CombatSnapshotRow>& rows, const std::vector<float>& distances, std::string_view& outSource)
 {
     for (const auto& row : rows)
@@ -317,8 +328,7 @@ static RE::FormID ChooseFrameTarget(const std::vector<CombatSnapshotRow>& rows, 
     return g_fallbackTargetFormID;
 }
 
-// Picks which enemies get rows: the frame target first, then visible enemies, then the rest,
-// preferring enemies already tracked so the set stays stable. Updates g_trackedEnemies to the chosen ones.
+// Picks which enemies get rows: the frame target first, then visible enemies, then the rest, preferring enemies already tracked so the set stays stable.
 static void KeepTrackedEnemies(std::vector<CombatSnapshotRow>& rows, const std::vector<float>& distances, RE::FormID frameTargetFormID)
 {
     // 0: frame target, 1: visible and tracked, 2: visible, 3: tracked, 4: the rest
@@ -355,16 +365,16 @@ static void KeepTrackedEnemies(std::vector<CombatSnapshotRow>& rows, const std::
     rows = std::move(kept);
 }
 
-// How far (about 1 m) an NPC's feet can be above or below the player's and still count as the same level: roughly where melee stops reaching
+// How far an NPC's feet can be above or below the player's and still count as the same level: roughly where melee stops reaching
 constexpr float kSameLevelHeightTolerance = 70.0f;
 
-// Half-width (degrees) of the compass's visible-marker window (approximate)
+// Half-width (degrees) of the compass's visible-marker window
 constexpr float kCompassHalfWidthDegrees = 50.0f;
 
-// How far above an actor's own "SpeedRun" animation-graph reference its live "Speed" needs to be
-// to count as sprinting rather than just running.
+// How far above an actor's own "SpeedRun" animation-graph reference its live "Speed" needs to be to count as sprinting rather than just running.
 constexpr float kSprintSpeedRatio = 1.1f;
 
+// Notifies the data collector that the player consumed a restorative
 void NotifyRestorativeConsumed(RE::Actor* actor, RestoreType type)
 {
     if (not actor) return;
@@ -398,7 +408,7 @@ void NotifyRestorativeConsumed(RE::Actor* actor, RestoreType type)
 
     ctx.restorativeCollectionCooldown = kRestorativeCollectionDebounce;
 }
-
+// Called every frame to check if a restorative burst is ready to be collected
 void TickRestorativeCollection(float dt)
 {
     auto* self = RE::PlayerCharacter::GetSingleton();
@@ -434,6 +444,7 @@ void TickRestorativeCollection(float dt)
     CollectData(self, "ConsumeRestorative", consumedHealth, consumedStamina, consumedMagicka, &ctx.burstPreState);
 }
 
+// Called when the player equips or unequips an item in either hand, to detect a change in the hand contents
 void NotifyHandsChanged(RE::Actor* actor)
 {
     if (not actor) return;
@@ -555,6 +566,7 @@ static bool IsAliveOrBleedingOut(RE::Actor* actor)
         and actor->AsActorValueOwner()->GetActorValue(RE::ActorValue::kHealth) > 0.0f;
 }
 
+// Called every frame to check if the player switched targets in the HUD crosshair
 void TickTargetSwitchCollection()
 {
     auto* self = RE::PlayerCharacter::GetSingleton();
@@ -634,8 +646,7 @@ std::string_view GetMovementDirectionLabel(RE::PlayerCharacter*)
     return DirectionFromAngle(inputAngleDeg);
 }
 
-// The direction the player is moving relative to their target, "forward" meaning toward it: the frame the NPC's movement uses.
-// Without a target, relative to the player's heading.
+// The direction the player is moving relative to their target
 static std::string_view GetMovementDirectionToTargetLabel(RE::PlayerCharacter* self, RE::Actor* target)
 {
     float inputAngleDeg = 0.0f;
@@ -663,11 +674,13 @@ std::string_view GetMovementTypeLabel(RE::PlayerCharacter* self, std::string_vie
     return "Run";
 }
 
+// A single-value summary of the player's current movement state, using the current direction
 std::string_view GetMovementTypeLabel(RE::PlayerCharacter* self)
 {
     return GetMovementTypeLabel(self, GetMovementDirectionLabel(self));
 }
 
+// Called every frame to check if the player changed movement type or direction, or turned enough to change the world heading
 void TickMovementCollection()
 {
     auto* self = RE::PlayerCharacter::GetSingleton();
@@ -697,6 +710,7 @@ void TickMovementCollection()
     if (typeChanged or directionChanged or headingChanged) CollectData(self, currentType);
 }
 
+// Returns true if the actionType is one of the combat actions that produce a snapshot
 bool IsCombatActionType(std::string_view actionType)
 {
     static constexpr std::string_view kCombatActionTypes[] = 
@@ -714,6 +728,7 @@ bool IsCombatActionType(std::string_view actionType)
     return false;
 }
 
+// Returns true if the actionType is one of the inventory actions that produce a snapshot
 bool IsInventoryActionType(std::string_view actionType)
 {
     static constexpr std::string_view kInventoryActionTypes[] =
@@ -753,6 +768,7 @@ static void NoteHeartbeatOutcome(std::string_view skipReason)
     if (not skipReason.empty()) g_combatLog.skippedHeartbeats[std::string(skipReason)]++;
 }
 
+// Called every frame to check if a heartbeat snapshot is due
 void TickHeartbeatCollection()
 {
     auto* self = RE::PlayerCharacter::GetSingleton();
@@ -771,6 +787,7 @@ void TickHeartbeatCollection()
     // Only while the player is fighting. Counted only while a combat segment is still open, since that's when it leaves a gap
     if (not self->IsInCombat())
     {
+        g_dataIsBeingCollected = false;
         if (g_inCombat) NoteHeartbeatOutcome("PlayerNotInCombat");
         return;
     }
@@ -779,6 +796,8 @@ void TickHeartbeatCollection()
     NoteHeartbeatOutcome(g_collectSkipReason);
 }
 
+
+// Data collection
 void CollectData(RE::PlayerCharacter* self, 
     std::string_view actionType,
     bool consumedHealthRestorative, 
@@ -798,6 +817,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (not IsModActive())
     {
         g_collectSkipReason = "ModDormant";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -818,6 +838,7 @@ void CollectData(RE::PlayerCharacter* self,
         g_secondsWithoutMarkers = 0.0f;
         ResetCombatState();
         g_collectSkipReason = "PlayerNotInCombat";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -833,6 +854,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (self->IsOnMount())
     {
         g_collectSkipReason = "PlayerMounted";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -840,6 +862,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (IsTransformed(self))
     {
         g_collectSkipReason = "PlayerTransformed";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -847,6 +870,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (RE::PlayerCharacter::IsGodMode())
     {
         g_collectSkipReason = "GodMode";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -854,6 +878,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (AreShoutsEnabled())
     {
         g_collectSkipReason = "ShoutsEnabled";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -877,6 +902,7 @@ void CollectData(RE::PlayerCharacter* self,
     {
         g_wasFullyDetected = false;
         g_collectSkipReason = "PlayerNotDetected";
+        g_dataIsBeingCollected = false;
         return;
     }
     if (not g_wasFullyDetected)
@@ -980,44 +1006,55 @@ void CollectData(RE::PlayerCharacter* self,
     std::string_view selfHeavyArmorLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kHeavyArmor));
     bool selfHasFistsOfSteelPerk = HasFistsOfSteelPerk(self);
 
+    // Light armor level
     std::string_view selfLightArmorLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kLightArmor));
 
+    // Block level and perks
     std::string_view selfBlockLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kBlock));
     bool selfHasElementalProtectionPerk = HasElementalProtectionPerk(self);
     bool selfHasBlockRunnerPerk = HasBlockRunnerPerk(self);
     bool selfHasShieldChargePerk = HasShieldChargePerk(self);
     bool selfHasDisarmingBashPerk = HasDisarmingBashPerk(self);
 
+    // Two handed level and perks
     std::string_view selfTwoHandedLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kTwoHanded));
     bool selfHasGreatCriticalChargePerk = HasGreatCriticalChargePerk(self);
 
+    // One handed level and perks
     std::string_view selfOneHandedLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kOneHanded));
     bool selfHasCriticalChargePerk = HasCriticalChargePerk(self);
     bool selfHasDualSavageryPerk = HasDualSavageryPerk(self);
 
+    // Archery level
     std::string_view selfArcheryLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kArchery));
 
+    // Illusion level and perks
     std::string_view selfIllusionLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kIllusion));
     bool selfHasIllusionDualCastingPerk = HasIllusionDualCastingPerk(self);
 
+    // Conjuration level and perks
     std::string_view selfConjurationLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kConjuration));
     bool selfHasConjurationDualCastingPerk = HasConjurationDualCastingPerk(self);
     bool selfHasMysticBindingPerk = HasMysticBindingPerk(self);
     bool selfHasTwinSoulsPerk = HasTwinSoulsPerk(self);
 
+    // Destruction level and perks
     std::string_view selfDestructionLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kDestruction));
     bool selfHasDestructionDualCastingPerk = HasDestructionDualCastingPerk(self);
     bool selfHasImpactPerk = HasImpactPerk(self);
 
+    // Restoration level and perks
     std::string_view selfRestorationLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kRestoration));
     bool selfHasRestorationDualCastingPerk = HasRestorationDualCastingPerk(self);
 
+    // Alteration level and perks
     std::string_view selfAlterationLevel = CalculateSkillLevel(selfAVOwner->GetBaseActorValue(RE::ActorValue::kAlteration));
     bool selfHasAlterationDualCastingPerk = HasAlterationDualCastingPerk(self);
 
     // Template row carrying every identifier/trigger/player-level field computed above — copied once per enemy
     CombatSnapshotRow rowTemplate{};
     rowTemplate.sessionID = sessionID;
+    rowTemplate.combatType = IsArenaVisitOn() ? "Arena" : "Non-Arena";
     rowTemplate.snapshotID = 0;
     rowTemplate.gameTimeMs = static_cast<uint64_t>(g_gameTimeSeconds * 1000.0);
     rowTemplate.snapshotTrigger = GetSnapshotTrigger(actionType);
@@ -1376,6 +1413,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (anyEssentialEnemy)
     {
         g_collectSkipReason = "EssentialEnemy";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -1383,6 +1421,7 @@ void CollectData(RE::PlayerCharacter* self,
     if (!anyHumanoidEnemy)
     {
         g_collectSkipReason = snapshots.empty() ? "NoTrackedEnemy" : "OnlyCreatureEnemies";
+        g_dataIsBeingCollected = false;
         return;
     }
 
@@ -1394,6 +1433,8 @@ void CollectData(RE::PlayerCharacter* self,
         g_collectSkipReason = "NoTargetOrVisibleEnemy";
         return;
     }
+
+    g_dataIsBeingCollected = true;
 
     // Restarted at capture time, so a deferred action counts from when it happened, not when it's written
     if (not snapshots.empty()) g_secondsSinceLastSnapshot = 0.0f;
@@ -1422,7 +1463,7 @@ void CollectData(RE::PlayerCharacter* self,
         row.enemySummonerKnown = row.enemySummonerFormID == 0 or HasActorBeenSeen(row.enemySummonerFormID);
     }
 
-    // WRite held-out rows
+    // Write held-out rows
     if (deferredRows)
     {
         *deferredRows = std::move(snapshots);
@@ -1432,6 +1473,7 @@ void CollectData(RE::PlayerCharacter* self,
     WriteSnapshotRows(snapshots);
 }
 
+// Write rows that were deferred until the combat action type was known
 void CommitDeferredRows(std::vector<CombatSnapshotRow>& rows, std::string_view combatActionType)
 {
     for (auto& row : rows)

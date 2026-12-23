@@ -4,6 +4,7 @@
 #include <string_view>
 
 #include "Managers/ActorContextManager.h"
+#include "Managers/ArenaManager.h"
 #include "Managers/ResourceRestorationManager.h"
 #include "Managers/ShoutSuppressionManager.h"
 #include "Managers/WeaponManager.h"
@@ -93,6 +94,9 @@ namespace {
 
         ResetCombatTracking();
         InitShoutSuppression();
+
+        // The arena's book, given when the player is unbound, and again after a load if it is gone
+        GiveArenaBook();
     }
 
     // Gives the game back what the mod changed

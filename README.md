@@ -8,7 +8,7 @@ An example of the data the mod collects can be found [Here](https://github.com/T
 Before installing, please read and complete the [consent form](https://docs.google.com/forms/d/e/1FAIpQLSfIXJZ9i0_HJpwZkGCRZ1VqVwmx8pai9sPvkbajo4hylVi5tw/viewform). If you do not consent, please do not install the mod.
 
 # How to Install the Mod
-1. Make sure you have **Skyrim Special Edition** or **Skyrim Anniversary Edition** **1.7.104.0** or **1.6.1170.0**:
+1. Make sure you have **Skyrim Special Edition** or **Skyrim Anniversary Edition** **1.7.104.0** (this might work with older versions, but it has not been tested yet):
    1. Go into your main Skyrim directory (e.g. SteamLibrary\steamapps\common\Skyrim Special Edition)
    2. Right-click on **SkyrimSE.exe** and click on **Properties**
    3. Go into **Details** and check **File Version**
@@ -22,7 +22,7 @@ Before installing, please read and complete the [consent form](https://docs.goog
       3. [No Racial Abilities (No Racial Powers)](https://www.nexusmods.com/skyrimspecialedition/mods/135411?tab=files)
    3. **RECOMMENDED:**
       1. [Sleep to Level Up](https://www.nexusmods.com/skyrimspecialedition/mods/32357?tab=files): If you decide not to use this, please **DO NOT** level-up during combat, since it creates unrealistic combat scenarios for NPCs.
-3. Go to [Releases](https://github.com/TACTIC-Dev-Acc/TACTICDataCollection/releases) and download **TACTIC.zip** for your Skyrim version
+3. Go to [Releases](https://github.com/TACTIC-Dev-Acc/TACTICDataCollection/releases) and download **TACTIC.zip**.
 4. Open your Mod Manager (e.g. [Vortex](https://www.nexusmods.com/vortex)), click on **Install from File** and select **TACTIC.zip**
 
 # Notes:
@@ -39,6 +39,18 @@ Before installing, please read and complete the [consent form](https://docs.goog
    1. Data is uploaded to a server automatically every 30 minutes or the first time a save file is loaded during a session. An internet connection is therefore required.
    2. You can delete the values in **TACTIC\SKSE\Plugins\TACTIC\UploadSettings.json** to prevent automatic uploads.
    3. In that case, please send your **CombatData.csv** file located in your **Skyrim Special Edition\Data\SKSE\Plugins\TACTIC** directory to **TACTICDataCollection@outlook.com** and **delete it immediately after** so that duplicate combats are never sent.
+
+# Combat Randomizer (Recommended Use)
+**This is the recommended usage for this mod**.
+1. Start a new game.
+2. Once your hands are unbound at Helgen, you receive a book called **Combat Randomizer**. Reading it will allow you to play through randomized combats. You need **TACTIC.esp** enabled in your Mod Manager to get it. 
+3. Read the book and choose **Start**. Your game is saved first.
+4. Your character gets a random level, skills, perks, gear and potions, and is sent to a random combat location. The weapons, armor, arrows, restorative potions and food you carried are removed.
+5. Read the book again to move on to the **Next** build and location, or to **Return**.
+
+**Always Return before you continue your own game.** Return loads the save made when you pressed **Start**, so everything since then is lost, but your collected combat data is kept.
+
+**Recommended difficulty is either Adept or Expert**. If a dungeon is too easy or too hard, you are free to change the difficulty or read the book and move on to the next randomized location. 
 
 # Bug or Crash Reporting
 1. Locate the **TACTIC.log** file located in **Documents\My Games\Skyrim Special Edition\SKSE** immediately after a crash if you believe it was caused by this mod. If you use [Crash Logger SSE AE VR - PDB support](https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=description) please also locate the latest crash report

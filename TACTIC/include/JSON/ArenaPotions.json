@@ -1,0 +1,104 @@
+{
+    "notes": "Read again for every arena build. 'every_build' lists potions every build has, whatever its class: the player is topped up to 'count' of each. Before the new potions are given, every item the player carries that restores health, magicka or stamina is removed, food included (they all count as restoratives in the collected data). 'builds' says who gets each type: a name is a class ('Warrior', 'Mage', 'Archer') or a subclass ('Spellsword'). 'potions' lists each type's potions from the weakest to the strongest, found in the game by their exact name. 'strength_by_bucket' lists the strengths (1 is the first of the list) a level bucket can get: one is picked, with equal chances, separately for each type. The quantity is picked separately for each type too: first a group of 'quantity_groups', by the weights 'quantity_weights_by_bucket' gives it for the build's level bucket (higher levels carry more), then a number between the group's min and max, each as likely as the others. A group's 'by_type' gives a potion type its own min and max in place of the group's.",
+    "every_build": [
+        { "name": "Potion of Cure Disease", "count": 5 }
+    ],
+    "builds": {
+        "Health": [
+            "Warrior",
+            "Mage",
+            "Archer"
+        ],
+        "Magicka": [
+            "Mage"
+        ],
+        "Stamina": [
+            "Warrior",
+            "Archer",
+            "Spellsword"
+        ]
+    },
+    "potions": {
+        "Health": [
+            "Potion of Minor Healing",
+            "Potion of Healing",
+            "Potion of Plentiful Healing",
+            "Potion of Vigorous Healing",
+            "Potion of Extreme Healing"
+        ],
+        "Magicka": [
+            "Potion of Minor Magicka",
+            "Potion of Magicka",
+            "Potion of Plentiful Magicka",
+            "Potion of Vigorous Magicka",
+            "Potion of Extreme Magicka"
+        ],
+        "Stamina": [
+            "Potion of Minor Stamina",
+            "Potion of Stamina",
+            "Potion of Plentiful Stamina",
+            "Potion of Vigorous Stamina",
+            "Potion of Extreme Stamina"
+        ]
+    },
+    "strength_by_bucket": {
+        "very low": [
+            1
+        ],
+        "low": [
+            1,
+            2
+        ],
+        "medium": [
+            2,
+            3
+        ],
+        "high": [
+            3,
+            4
+        ],
+        "very high": [
+            4,
+            5
+        ]
+    },
+    "quantity_weights_by_bucket": {
+        "very low": { "None": 0, "Low": 80, "Medium": 20, "High": 0 },
+        "low": { "None": 0, "Low": 40, "Medium": 55, "High": 5 },
+        "medium": { "None": 0, "Low": 10, "Medium": 45, "High": 45 },
+        "high": { "None": 0, "Low": 0, "Medium": 25, "High": 75 },
+        "very high": { "None": 0, "Low": 0, "Medium": 5, "High": 95 }
+    },
+    "quantity_groups": [
+        {
+            "name": "None",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "name": "Low",
+            "min": 5,
+            "max": 10,
+            "by_type": {
+                "Health": { "min": 3, "max": 10 },
+                "Stamina": { "min": 2, "max": 5 }
+            }
+        },
+        {
+            "name": "Medium",
+            "min": 11,
+            "max": 25,
+            "by_type": {
+                "Stamina": { "min": 6, "max": 15 }
+            }
+        },
+        {
+            "name": "High",
+            "min": 26,
+            "max": 40,
+            "by_type": {
+                "Stamina": { "min": 16, "max": 25 }
+            }
+        }
+    ]
+}

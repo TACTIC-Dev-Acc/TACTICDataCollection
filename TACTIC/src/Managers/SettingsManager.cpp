@@ -5,6 +5,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "Managers/ArenaManager.h"
 #include "Managers/ShoutSuppressionManager.h"
 
 namespace {
@@ -63,4 +64,11 @@ void LoadTacticSettings(const std::string& path)
 
     if (auto scrollsEnabled = ReadSetting<bool>(json, "scrolls_enabled")) g_scrollsEnabled = *scrollsEnabled;
     SKSE::log::info("[Settings] scrolls_enabled={}", g_scrollsEnabled);
+
+    // The Combat Randomizer
+    ConfigureArena(
+        ReadSetting<bool>(json, "arena_enabled"),
+        ReadSetting<int>(json, "arena_min_level"),
+        ReadSetting<int>(json, "arena_max_level"),
+        ReadSetting<bool>(json, "arena_teleport"));
 }

@@ -96,7 +96,3 @@ bool HasActorBeenSeen(RE::FormID formID);
 /// </summary>
 void ResetCombatState();
 
-/// <summary>\
-/// Clears the list of ActorContexts.
-/// </summary>
-void ClearActorContexts();

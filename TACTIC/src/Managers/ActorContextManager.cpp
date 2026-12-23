@@ -23,12 +23,6 @@ bool HasActorBeenSeen(RE::FormID formID)
     return it != g_actorContexts.end() and it->second.everSeen;
 }
 
-void ClearActorContexts()
-{ 
-    std::scoped_lock lock(g_contextMutex);
-    g_actorContexts.clear(); 
-}
-
 void ResetCombatState() 
 {
     std::scoped_lock lock(g_contextMutex);

@@ -52,6 +52,7 @@ void CSVWriter::WriteHeader()
     _file
         << "SessionID;"
         << "CombatID;"
+        << "CombatType;"
         << "SnapshotID;"
         << "Timestamp;"
         << "GameTimeMs;"
@@ -215,6 +216,7 @@ void CSVWriter::WriteRow(const CombatSnapshotRow& row)
     _file
         << row.sessionID << ';'
         << row.combatID << ';'
+        << row.combatType << ';'
         << row.snapshotID << ';'
         << row.timestamp << ';'
         << row.gameTimeMs << ';'

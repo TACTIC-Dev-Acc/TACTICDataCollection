@@ -14,6 +14,18 @@ void EnemyMarkerHook::InstallHook()
 
     // Logged before and after, so a crash while installing shows which hook it was
     SKSE::log::info("[Hooks] installing EnemyMarkerHook (compass marker) at {}", Logging::GameOffset(callSite));
+
+    // The offset is fixed per game version, so after an update it may no longer point at a call
+    if (not Logging::IsRelativeCall(callSite))
+    {
+        SKSE::log::error("[Hooks] EnemyMarkerHook NOT installed: {} is not a call instruction in this game version, enemy compass markers won't be detected",
+            Logging::GameOffset(callSite));
+        return;
+    }
+
+    // Where the call goes, to check against the Address Library after a game update (it should be the start of a function)
+    SKSE::log::info("[Hooks] EnemyMarkerHook replaces a call to {}", Logging::GameOffset(Logging::CallTarget(callSite)));
+
     _AddMarker = trampoline.write_call<5>(callSite, Thunk);
     SKSE::log::info("[Hooks] EnemyMarkerHook installed");
 

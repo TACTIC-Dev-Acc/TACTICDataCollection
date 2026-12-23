@@ -1,0 +1,469 @@
+{
+    "notes": "Read again for every arena build, so it can be edited while the game runs. Skill shares are percentages of the combat skill budget. ARMOR stands for the armor skill of the armor type that was picked. Clothing has no armor skill: its share goes to the other skills of the subclass. SCHOOL stands for the skill (in 'skills') or the choices (in a weapon slot) of the school the class rolled first: a magic school for the Mage, the melee fallback for the Archer. A school's extra_skills only raise those skills a little; its leftover lists where the perk points that nothing else wanted go, with weights. A school's secondary applies to the subclasses it lists: there its skill gets that share (instead of its extra_skills share) and takes perks along with the build's own skills, and Restoration only gets the points those have no use for. A fallback (a school, an add-on, or a subclass's fallback_skills) gets its skill level from the shares but its perks only from the points the build's own skills have no use for, split by leftover_weight against Restoration (restoration_leftover_weight). 'restoration_fallback' on a class makes Restoration one too. An add-on is rolled with its probability and adds skill shares and weapon slots to the build. A subclass with only_schools is only used with those schools. A class's 'side_skills' are raised by a share picked at random between 'min' and 'max' for each build, except in 'not_subclasses'; their perks only come from leftover points, by 'leftover_weight'. A subclass's 'weight' (1 if left out) is its chance against the others of its class; its 'weight_by_bucket' multiplies its weight in the level buckets it names (Dual Melee is rarer at the lowest levels). Each weapon slot picks one of its choices at random (a slot with 'same_group_as' only picks from the group of 'groups' that the choice of the slot it names is in: Dual Melee is two daggers or two of the others); a slot whose name ends in 'fallback' is only carried, and adds no skill or perks of its own. Each level above 1 gives 10 points to one attribute: the primary attribute gets a random share of the level-ups between primary_share min and max, the secondary one gets the rest. attribute_start is the health, magicka and stamina of a level 1 character, before any level-up (a new Skyrim character has 100 of each, plus whatever the race gives: raise it for a race with more, such as 150 magicka for a High Elf). Each level above 1 adds 10 to one attribute. A subclass's attribute_shares replace the class's way for that subclass: the level-ups are split among the attributes in those proportions. attribute_shares_by_school gives a subclass its own shares for each school it names (the Summoner is the Conjuration school).",
+    "attribute_start": {
+        "Health": 100,
+        "Magicka": 100,
+        "Stamina": 100
+    },
+    "level_buckets": [
+        {
+            "name": "very low",
+            "min": 1,
+            "max": 4,
+            "weight": 5
+        },
+        {
+            "name": "low",
+            "min": 5,
+            "max": 14,
+            "weight": 20
+        },
+        {
+            "name": "medium",
+            "min": 15,
+            "max": 29,
+            "weight": 26
+        },
+        {
+            "name": "high",
+            "min": 30,
+            "max": 44,
+            "weight": 26
+        },
+        {
+            "name": "very high",
+            "min": 45,
+            "max": 80,
+            "weight": 23
+        }
+    ],
+    "non_combat_reserve": {
+        "min": 0.15,
+        "max": 0.55
+    },
+    "restoration_share": 10,
+    "other_skills_share": 20,
+    "restoration_leftover_weight": 60,
+    "classes": [
+        {
+            "name": "Warrior",
+            "weight": 55,
+            "restoration_fallback": true,
+            "attributes": {
+                "primary": "Health",
+                "secondary": "Stamina",
+                "primary_share": {
+                    "min": 0.4,
+                    "max": 0.6
+                }
+            },
+            "subclasses": [
+                {
+                    "name": "One-Handed + Shield",
+                    "armors": [
+                        "Heavy Armor",
+                        "Light Armor"
+                    ],
+                    "skills": {
+                        "One-Handed": 30,
+                        "Block": 20,
+                        "ARMOR": 20
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Weapon",
+                            "choices": [
+                                "War Axe",
+                                "Mace",
+                                "Sword"
+                            ]
+                        },
+                        {
+                            "slot": "Off hand",
+                            "choices": [
+                                "Shield"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "One-Handed (single weapon)",
+                    "weight": 1,
+                    "armors": [
+                        "Heavy Armor",
+                        "Light Armor"
+                    ],
+                    "skills": {
+                        "One-Handed": 40,
+                        "Block": 15,
+                        "ARMOR": 15
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Weapon",
+                            "choices": [
+                                "Dagger",
+                                "War Axe",
+                                "Mace",
+                                "Sword"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Dual Melee",
+                    "weight": 0.3,
+                    "weight_by_bucket": {
+                        "very low": 0.4,
+                        "low": 0.7
+                    },
+                    "armors": [
+                        "Heavy Armor",
+                        "Light Armor"
+                    ],
+                    "skills": {
+                        "One-Handed": 45,
+                        "ARMOR": 25
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Right hand",
+                            "choices": [
+                                "Dagger",
+                                "War Axe",
+                                "Mace",
+                                "Sword"
+                            ]
+                        },
+                        {
+                            "slot": "Left hand",
+                            "choices": [
+                                "Dagger",
+                                "War Axe",
+                                "Mace",
+                                "Sword"
+                            ],
+                            "same_group_as": "Right hand",
+                            "groups": [
+                                [
+                                    "Dagger"
+                                ],
+                                [
+                                    "War Axe",
+                                    "Mace",
+                                    "Sword"
+                                ]
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Two-Handed",
+                    "armors": [
+                        "Heavy Armor",
+                        "Light Armor"
+                    ],
+                    "skills": {
+                        "Two-Handed": 40,
+                        "Block": 15,
+                        "ARMOR": 15
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Weapon",
+                            "choices": [
+                                "Greatsword",
+                                "Battleaxe",
+                                "Warhammer"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Mage",
+            "weight": 30,
+            "side_skills": [
+                {
+                    "skill": "Alteration",
+                    "share": {
+                        "min": 5,
+                        "max": 25
+                    },
+                    "leftover_weight": 40,
+                    "not_subclasses": [
+                        "Spellsword"
+                    ]
+                }
+            ],
+            "attributes": {
+                "primary": "Magicka",
+                "secondary": "Health",
+                "primary_share": {
+                    "min": 0.5,
+                    "max": 0.8
+                }
+            },
+            "schools": [
+                {
+                    "name": "Destruction",
+                    "weight": 70,
+                    "skill": "Destruction",
+                    "choices": [
+                        "Shock",
+                        "Frost",
+                        "Fire"
+                    ],
+                    "extra_skills": {
+                        "Conjuration": 8
+                    },
+                    "leftover": [
+                        {
+                            "skill": "Restoration",
+                            "weight": 60
+                        },
+                        {
+                            "skill": "Conjuration",
+                            "weight": 40
+                        }
+                    ]
+                },
+                {
+                    "name": "Summoner",
+                    "weight": 30,
+                    "skill": "Conjuration",
+                    "choices": [
+                        "Flame Atronach",
+                        "Frost Atronach",
+                        "Storm Atronach"
+                    ],
+                    "extra_skills": {
+                        "Destruction": 8
+                    },
+                    "secondary": {
+                        "subclasses": [
+                            "Destruction + Conjuration"
+                        ],
+                        "skill": "Destruction",
+                        "share": 35
+                    },
+                    "leftover": [
+                        {
+                            "skill": "Restoration",
+                            "weight": 60
+                        },
+                        {
+                            "skill": "Destruction",
+                            "weight": 40
+                        }
+                    ]
+                }
+            ],
+            "subclasses": [
+                {
+                    "name": "Dual-Caster",
+                    "only_schools": [
+                        "Destruction"
+                    ],
+                    "armors": [
+                        "Clothing"
+                    ],
+                    "fallback_skills": [
+                        "One-Handed"
+                    ],
+                    "skills": {
+                        "One-Handed": 10,
+                        "SCHOOL": 55,
+                        "ARMOR": 15
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Both hands",
+                            "choices": "SCHOOL"
+                        },
+                        {
+                            "slot": "Melee fallback",
+                            "choices": [
+                                "Dagger"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Destruction + Conjuration",
+                    "only_schools": [
+                        "Summoner"
+                    ],
+                    "armors": [
+                        "Clothing"
+                    ],
+                    "fallback_skills": [
+                        "One-Handed"
+                    ],
+                    "skills": {
+                        "One-Handed": 10,
+                        "SCHOOL": 35,
+                        "ARMOR": 10
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Right hand",
+                            "choices": [
+                                "Shock",
+                                "Frost",
+                                "Fire"
+                            ]
+                        },
+                        {
+                            "slot": "Left hand",
+                            "choices": "SCHOOL"
+                        },
+                        {
+                            "slot": "Melee fallback",
+                            "choices": [
+                                "Dagger"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Destruction + Ward",
+                    "weight": 0.4,
+                    "only_schools": [ "Destruction" ],
+                    "armors": [ "Clothing" ],
+                    "fallback_skills": [ "One-Handed" ],
+                    "skills": { "One-Handed": 10, "SCHOOL": 45, "Restoration": 15, "ARMOR": 15 },
+                    "weapons": [
+                        { "slot": "Right hand", "choices": "SCHOOL" },
+                        { "slot": "Left hand", "choices": [ "Ward" ] },
+                        { "slot": "Melee fallback", "choices": [ "Dagger" ] }
+                    ]
+                },
+                {
+                    "name": "Staff + Spell",
+                    "weight": 0.2,
+                    "armors": [
+                        "Clothing"
+                    ],
+                    "skills": {
+                        "SCHOOL": 45,
+                        "ARMOR": 15
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Staff",
+                            "choices": [
+                                "Staff"
+                            ]
+                        },
+                        {
+                            "slot": "Spell",
+                            "choices": "SCHOOL"
+                        }
+                    ]
+                },
+                {
+                    "name": "Spellsword",
+                    "attribute_shares": {
+                        "Health": 50,
+                        "Magicka": 35,
+                        "Stamina": 15
+                    },
+                    "attribute_shares_by_school": {
+                        "Destruction": {
+                            "Health": 50,
+                            "Magicka": 35,
+                            "Stamina": 15
+                        },
+                        "Summoner": {
+                            "Health": 50,
+                            "Magicka": 30,
+                            "Stamina": 20
+                        }
+                    },
+                    "armors": [
+                        "Light Armor",
+                        "Heavy Armor"
+                    ],
+                    "skills": {
+                        "SCHOOL": 35,
+                        "One-Handed": 25,
+                        "ARMOR": 10
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Spell",
+                            "choices": "SCHOOL"
+                        },
+                        {
+                            "slot": "Weapon",
+                            "choices": [
+                                "Dagger",
+                                "War Axe",
+                                "Mace",
+                                "Sword"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Archer",
+            "weight": 15,
+            "attributes": {
+                "primary": "Stamina",
+                "secondary": "Health",
+                "primary_share": {
+                    "min": 0.5,
+                    "max": 0.7
+                }
+            },
+            "schools": [
+                {
+                    "name": "One-Handed fallback",
+                    "weight": 1,
+                    "fallback": true,
+                    "leftover_weight": 40,
+                    "skill": "One-Handed",
+                    "choices": [
+                        "Dagger"
+                    ],
+                    "leftover": [
+                        {
+                            "skill": "Restoration",
+                            "weight": 100
+                        }
+                    ]
+                }
+            ],
+            "subclasses": [
+                {
+                    "name": "Archer",
+                    "armors": [
+                        "Heavy Armor",
+                        "Light Armor"
+                    ],
+                    "skills": {
+                        "Archery": 40,
+                        "SCHOOL": 15,
+                        "ARMOR": 15
+                    },
+                    "weapons": [
+                        {
+                            "slot": "Weapon",
+                            "choices": [
+                                "Bow"
+                            ]
+                        },
+                        {
+                            "slot": "Melee fallback",
+                            "choices": "SCHOOL"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

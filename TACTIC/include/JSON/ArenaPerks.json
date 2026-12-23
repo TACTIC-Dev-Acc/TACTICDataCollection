@@ -1,0 +1,118 @@
+{
+    "notes": "Read again for every arena build. Only the perks listed here are ever given; everything else (Shield Charge, Disarming Bash, Quick Reflexes, Warmaster, Paralyzing Strike, Steady Hand, Bullseye, Deep Freeze, Mystic Binding, Soul Stealer, Oblivion Binding, Necromancy, Dark Souls, ...) never is. The first entry of a tree is the one that gets as many ranks as possible first. 'levels' is the skill level each rank needs (one number per rank). 'all_parents' makes a perk need every perk above it in the tree instead of one of them. 'needs' limits a perk to builds that have a weapon, spell or shield ('choice:Warhammer', 'choice:A|B' for either) or a subclass ('subclass:Dual Melee', 'subclass:A|B' for either); 'parents' replaces the prerequisites of the game's tree for a perk (one of them is enough); 'focus' marks the perks that go with the chosen weapon or element and are taken before the rest. Shield Wall, Power Bash and Deadly Bash work with a weapon too, so they need no shield; Deflect Arrows, Elemental Protection and Block Runner do. A build only takes Block perks if it has a Block share in ArenaClasses.json. Perks are matched to the game's trees by name, so 'Matching Set' in Heavy Armor and in Light Armor are two different perks.",
+
+    "pick_chance": 0.8,
+    "rank_mode": "all",
+    "rank_mode_note": "'all' gives every rank up to the chosen one (as buying them one at a time does); 'highest' gives only the chosen rank.",
+    "leftover_skill": "Restoration",
+    "leftover_skill_note": "Used when the build doesn't name its own leftover skills. Mages do, in ArenaClasses.json.",
+
+    "trees": {
+        "Heavy Armor": [
+            { "name": "Juggernaut", "levels": [0, 20, 40, 60, 80] },
+            { "name": "Fists of Steel", "levels": [30] },
+            { "name": "Well Fitted", "levels": [30] },
+            { "name": "Cushioned", "levels": [50] },
+            { "name": "Tower of Strength", "levels": [50] },
+            { "name": "Conditioning", "levels": [70] },
+            { "name": "Matching Set", "levels": [70] },
+            { "name": "Reflect Blows", "levels": [100] }
+        ],
+        "Light Armor": [
+            { "name": "Agile Defender", "levels": [0, 20, 40, 60, 80] },
+            { "name": "Custom Fit", "levels": [30] },
+            { "name": "Unhindered", "levels": [50] },
+            { "name": "Wind Walker", "levels": [60] },
+            { "name": "Matching Set", "levels": [70] },
+            { "name": "Deft Movement", "levels": [100], "all_parents": true }
+        ],
+        "Block": [
+            { "name": "Shield Wall", "levels": [0, 20, 40, 60, 80] },
+            { "name": "Deflect Arrows", "levels": [30], "needs": "choice:Shield" },
+            { "name": "Power Bash", "levels": [30] },
+            { "name": "Deadly Bash", "levels": [50] },
+            { "name": "Elemental Protection", "levels": [50], "needs": "choice:Shield" },
+            { "name": "Block Runner", "levels": [70], "needs": "choice:Shield" }
+        ],
+        "Two-Handed": [
+            { "name": "Barbarian", "levels": [0, 20, 40, 60, 80] },
+            { "name": "Champion's Stance", "levels": [20] },
+            { "name": "Limbsplitter", "levels": [30, 60, 90], "needs": "choice:Battleaxe", "focus": true },
+            { "name": "Deep Wounds", "levels": [30, 60, 90], "needs": "choice:Greatsword", "focus": true },
+            { "name": "Skullcrusher", "levels": [30, 60, 90], "needs": "choice:Warhammer", "focus": true },
+            { "name": "Devastating Blow", "levels": [50] },
+            { "name": "Great Critical Charge", "levels": [50] },
+            { "name": "Sweep", "levels": [70] }
+        ],
+        "One-Handed": [
+            { "name": "Armsman", "levels": [0, 20, 40, 60, 80] },
+            { "name": "Fighting Stance", "levels": [20] },
+            { "name": "Dual Flurry", "levels": [30, 50], "needs": "subclass:Dual Melee" },
+            { "name": "Hack and Slash", "levels": [30, 60, 90], "needs": "choice:War Axe", "focus": true },
+            { "name": "Bone Breaker", "levels": [30, 60, 90], "needs": "choice:Mace", "focus": true },
+            { "name": "Bladesman", "levels": [30, 60, 90], "needs": "choice:Sword", "focus": true },
+            { "name": "Critical Charge", "levels": [50] },
+            { "name": "Savage Strike", "levels": [50] },
+            { "name": "Dual Savagery", "levels": [70], "needs": "subclass:Dual Melee" }
+        ],
+        "Archery": [
+            { "name": "Overdraw", "levels": [0, 20, 40, 60, 80] },
+            { "name": "Critical Shot", "levels": [30, 60, 90] },
+            { "name": "Eagle Eye", "levels": [30] },
+            { "name": "Hunter's Discipline", "levels": [50] },
+            { "name": "Power Shot", "levels": [50] },
+            { "name": "Ranger", "levels": [60] },
+            { "name": "Quick Shot", "levels": [70] }
+        ],
+        "Destruction": [
+            { "name": "Novice Destruction", "levels": [0] },
+            { "name": "Destruction Dual Casting", "levels": [20], "needs": "subclass:Dual-Caster|Staff + Spell|Destruction + Conjuration" },
+            { "name": "Impact", "levels": [40], "needs": "subclass:Dual-Caster|Staff + Spell|Destruction + Conjuration", "parents": ["Destruction Dual Casting"] },
+            { "name": "Apprentice Destruction", "levels": [25] },
+            { "name": "Adept Destruction", "levels": [50] },
+            { "name": "Expert Destruction", "levels": [75] },
+            { "name": "Master Destruction", "levels": [100] },
+            { "name": "Augmented Flames", "levels": [30, 60], "needs": "choice:Fire", "focus": true },
+            { "name": "Intense Flames", "levels": [50], "needs": "choice:Fire", "focus": true },
+            { "name": "Augmented Frost", "levels": [30, 60], "needs": "choice:Frost", "focus": true },
+            { "name": "Augmented Shock", "levels": [30, 60], "needs": "choice:Shock", "focus": true },
+            { "name": "Disintegrate", "levels": [70], "needs": "choice:Shock", "focus": true }
+        ],
+        "Conjuration": [
+            { "name": "Novice Conjuration", "levels": [0] },
+            { "name": "Conjuration Dual Casting", "levels": [20] },
+            { "name": "Apprentice Conjuration", "levels": [25] },
+            { "name": "Adept Conjuration", "levels": [50] },
+            { "name": "Expert Conjuration", "levels": [75] },
+            { "name": "Master Conjuration", "levels": [100] },
+            { "name": "Summoner", "levels": [30, 70] },
+            { "name": "Atromancy", "levels": [40], "needs": "choice:Flame Atronach|Frost Atronach|Storm Atronach", "focus": true },
+            { "name": "Elemental Potency", "levels": [80], "needs": "choice:Flame Atronach|Frost Atronach|Storm Atronach", "focus": true },
+            { "name": "Twin Souls", "levels": [100] }
+        ],
+        "Restoration": [
+            { "name": "Novice Restoration", "levels": [0] },
+            { "name": "Restoration Dual Casting", "levels": [20] },
+            { "name": "Recovery", "levels": [30, 60] },
+            { "name": "Avoid Death", "levels": [90] },
+            { "name": "Apprentice Restoration", "levels": [25] },
+            { "name": "Adept Restoration", "levels": [50] },
+            { "name": "Expert Restoration", "levels": [75] },
+            { "name": "Master Restoration", "levels": [100] },
+            { "name": "Regeneration", "levels": [20] },
+            { "name": "Respite", "levels": [40] },
+            { "name": "Ward Absorb", "levels": [60], "needs": "subclass:Dual-Caster|Staff + Spell|Destruction + Conjuration|Destruction + Ward" }
+        ],
+        "Alteration": [
+            { "name": "Novice Alteration", "levels": [15], "parents": [] },
+            { "name": "Alteration Dual Casting", "levels": [20], "parents": ["Novice Alteration"] },
+            { "name": "Apprentice Alteration", "levels": [25], "parents": ["Novice Alteration"] },
+            { "name": "Mage Armor", "levels": [30, 50, 70], "parents": ["Apprentice Alteration"] },
+            { "name": "Magic Resistance", "levels": [30, 50, 70], "parents": ["Apprentice Alteration"] },
+            { "name": "Adept Alteration", "levels": [50], "parents": ["Apprentice Alteration"] },
+            { "name": "Stability", "levels": [70], "parents": ["Adept Alteration"] },
+            { "name": "Expert Alteration", "levels": [75], "parents": ["Adept Alteration"] },
+            { "name": "Master Alteration", "levels": [100], "parents": ["Expert Alteration"] }
+        ]
+    }
+}

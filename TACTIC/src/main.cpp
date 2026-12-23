@@ -6,6 +6,8 @@
 
 #include "Managers/HumanoidRacesManager.h"
 #include "Managers/ActorContextManager.h"
+#include "Managers/ArenaManager.h"
+#include "Managers/ArenaSession.h"
 #include "Managers/CombatInputManager.h"
 #include "Managers/EnemyStrengthManager.h"
 #include "Managers/ModActivationManager.h"
@@ -135,6 +137,9 @@ static void HandleMessage(SKSE::MessagingInterface::Message* message)
         // Register the shouts on/off hotkey
         RegisterShoutHotkey();
 
+        // Register the combat arena's book (does nothing unless enabled in TacticSettings.json)
+        RegisterArena();
+
         // Load JSON file that contains strength tiers for all enemies
         LoadEnemyStrengthTiers();
 
@@ -159,6 +164,7 @@ static void HandleMessage(SKSE::MessagingInterface::Message* message)
     {
         // If the game crashes while a save loads, this is the last line of ours in the log
         SKSE::log::info("[Game] loading a save");
+        CancelArenaWork();
     }
 
     if (message->type == SKSE::MessagingInterface::kPostLoadGame)
@@ -184,6 +190,7 @@ static void HandleMessage(SKSE::MessagingInterface::Message* message)
     if (message->type == SKSE::MessagingInterface::kNewGame)
     {
         SKSE::log::info("[Game] new game started");
+        CancelArenaWork();
         OnGameReady();
     }
 }
@@ -195,6 +202,9 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 
     // The first lines of a log say which versions it came from. "TACTIC v1-0-0-0" above this is written by SKSE itself
     SKSE::log::info("[Startup] Skyrim {}, SKSE {:#x}, TACTIC 1.0.0.0", skse->RuntimeVersion().string("."), skse->SKSEVersion());
+
+    // What the arena stores in a save (which save "Return" loads)
+    RegisterArenaSessionStorage();
 
     // Allocate trampoline for hooks
     SKSE::AllocTrampoline(1 << 8);

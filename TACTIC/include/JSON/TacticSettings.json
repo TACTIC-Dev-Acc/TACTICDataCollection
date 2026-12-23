@@ -1,5 +1,6 @@
 {
     "shout_toggle_key": 68,
     "shout_enabled_window_seconds": 10.0,
-    "scrolls_enabled": false
+    "scrolls_enabled": false,
+    "arena_enabled": true
 }

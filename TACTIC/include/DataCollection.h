@@ -126,6 +126,13 @@ void LogCollectionStatus(bool modActive);
 uint64_t GetSessionID();
 
 /// <summary>
+/// Whether data is being collected from a fight right now, as the collection itself last decided it: false once the player is out of combat or undetected, no tracked
+/// humanoid enemy is left, the enemy markers are gone, or the player's state stops the recording (mounted, transformed, god mode, shouts on). The collection looks
+/// again with every snapshot, a heartbeat at the latest, so the answer can be that much behind. Nothing is looked at while the game is paused.
+/// </summary>
+bool IsDataBeingCollected();
+
+/// <summary>
 /// Whether a combat segment is currently open.
 /// </summary>
 bool IsCollectingCombat();

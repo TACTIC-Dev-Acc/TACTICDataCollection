@@ -1,0 +1,491 @@
+{
+    "notes": "Read again for every arena build. Items are found in the game by their exact name (a playable, unenchanted item is preferred), so a name here must be the name the game shows. The buckets are the level buckets of ArenaClasses.json: a build picks the bucket of its level, then a set or material from it at random. If nothing in the bucket fits (a material with no bow, a set the game doesn't have) the nearest bucket below, then above, is used. Armor always comes as a matched set: cuirass, helmet, gauntlets and boots, and the set's shield when the build carries one (a set without one borrows a shield from another set of the same bucket). The armor decides the weapons: each set's 'weapons' lists the materials that go with it, and one of them is used for all the build's weapons where it has them. A weapon none of them has (Forsworn has no two-handed weapons, daggers or maces) comes from a random material of the same level bucket as the armor set that has it. A build without an armor set (a mage in Clothing) picks a material of its level bucket instead, and uses it for all its weapons where it can. 'Ammo' belongs to the material's bow. A bow comes with arrows: a bucket is picked first (they are the arrow-count buckets of the data collection: None is 0, Critical 1-9, Low 10-19, Medium 20-49, High 50 and more), by the weights 'ammo_weights_by_bucket' gives it for the build's level bucket (higher levels carry more; a bucket left out is never picked), then a number between its min and max. This goes for every build with a bow. Every build but a mage's (which gets magicka jewelry, see ArenaSpells.json) also wears the items of the last step of 'health_jewelry' whose 'from_level' it has reached. 'tempering': each weapon (not a staff) and each armor piece with an armor rating is tempered with 'chance', to the value of the level bucket (1.1 Fine, 1.2 Superior, 1.3 Exquisite, 1.4 Flawless, 1.5 Epic, 1.6 Legendary). A build with a staff is topped up to 'staff_soul_gems' filled Black Soul Gems, to recharge it with. A piece can list several names ([...]): one of those the game has is picked at random each time. 'staves' lists each element's staves from the weakest to the strongest, and 'staff_strength_by_bucket' says which one (1 is the first) a level bucket gets. The game's own staff of a name is preferred over a copy of the same name from an add-on.",
+    "fallback_ammo": "Steel Arrow",
+    "staff_soul_gems": 20,
+    "armor": {
+        "Heavy Armor": {
+            "very low": [
+                {
+                    "name": "Iron",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Iron Armor",
+                    "helmet": "Iron Helmet",
+                    "gauntlets": "Iron Gauntlets",
+                    "boots": "Iron Boots",
+                    "shield": "Iron Shield"
+                },
+                {
+                    "name": "Imperial",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Imperial Armor",
+                    "helmet": "Imperial Helmet",
+                    "gauntlets": "Imperial Bracers",
+                    "boots": "Imperial Boots",
+                    "shield": "Imperial Shield"
+                }
+            ],
+            "low": [
+                {
+                    "name": "Steel",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Steel Armor",
+                    "helmet": [
+                        "Steel Helmet",
+                        "Steel Horned Helmet"
+                    ],
+                    "gauntlets": "Steel Imperial Gauntlets",
+                    "boots": [
+                        "Steel Cuffed Boots",
+                        "Steel Shin Boots"
+                    ],
+                    "shield": "Steel Shield"
+                },
+                {
+                    "name": "Dwarven",
+                    "weapons": ["Dwarven"],
+                    "cuirass": "Dwarven Armor",
+                    "helmet": "Dwarven Helmet",
+                    "gauntlets": "Dwarven Gauntlets",
+                    "boots": "Dwarven Boots",
+                    "shield": "Dwarven Shield"
+                },
+                {
+                    "name": "Bonemold",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Bonemold Armor",
+                    "helmet": "Bonemold Helmet",
+                    "gauntlets": "Bonemold Gauntlets",
+                    "boots": "Bonemold Boots",
+                    "shield": "Bonemold Shield"
+                }
+            ],
+            "medium": [
+                {
+                    "name": "Steel Plate",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Steel Plate Armor",
+                    "helmet": "Steel Plate Helmet",
+                    "gauntlets": "Steel Plate Gauntlets",
+                    "boots": "Steel Plate Boots"
+                },
+                {
+                    "name": "Orcish",
+                    "weapons": ["Orcish"],
+                    "cuirass": "Orcish Armor",
+                    "helmet": "Orcish Helmet",
+                    "gauntlets": "Orcish Gauntlets",
+                    "boots": "Orcish Boots",
+                    "shield": "Orcish Shield"
+                }
+            ],
+            "high": [
+                {
+                    "name": "Nordic Carved",
+                    "weapons": ["Nordic"],
+                    "cuirass": "Nordic Carved Armor",
+                    "helmet": "Nordic Carved Helmet",
+                    "gauntlets": "Nordic Carved Gauntlets",
+                    "boots": "Nordic Carved Boots",
+                    "shield": "Nordic Shield"
+                }
+            ],
+            "very high": [
+                {
+                    "name": "Ebony",
+                    "weapons": ["Ebony"],
+                    "cuirass": "Ebony Armor",
+                    "helmet": "Ebony Helmet",
+                    "gauntlets": "Ebony Gauntlets",
+                    "boots": "Ebony Boots",
+                    "shield": "Ebony Shield"
+                },
+                {
+                    "name": "Daedric",
+                    "weapons": ["Daedric"],
+                    "cuirass": "Daedric Armor",
+                    "helmet": "Daedric Helmet",
+                    "gauntlets": "Daedric Gauntlets",
+                    "boots": "Daedric Boots",
+                    "shield": "Daedric Shield"
+                },
+                {
+                    "name": "Dragonplate",
+                    "weapons": ["Dragonbone"],
+                    "cuirass": "Dragonplate Armor",
+                    "helmet": "Dragonplate Helmet",
+                    "gauntlets": "Dragonplate Gauntlets",
+                    "boots": "Dragonplate Boots",
+                    "shield": "Dragonplate Shield"
+                }
+            ]
+        },
+        "Light Armor": {
+            "very low": [
+                {
+                    "name": "Hide",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Hide Armor",
+                    "helmet": "Hide Helmet",
+                    "gauntlets": "Hide Bracers",
+                    "boots": "Hide Boots",
+                    "shield": "Hide Shield"
+                },
+                {
+                    "name": "Leather",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Leather Armor",
+                    "helmet": "Leather Helmet",
+                    "gauntlets": "Leather Bracers",
+                    "boots": "Leather Boots"
+                },
+                {
+                    "name": "Fur",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Fur Armor",
+                    "helmet": "Fur Helmet",
+                    "gauntlets": "Fur Gauntlets",
+                    "boots": "Fur Boots"
+                }
+            ],
+            "low": [
+                {
+                    "name": "Imperial Light",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Imperial Light Armor",
+                    "helmet": "Imperial Light Helmet",
+                    "gauntlets": "Imperial Light Bracers",
+                    "boots": "Imperial Light Boots"
+                }
+            ],
+            "medium": [
+                {
+                    "name": "Forsworn",
+                    "weapons": ["Forsworn"],
+                    "cuirass": "Forsworn Armor",
+                    "helmet": "Forsworn Headdress",
+                    "gauntlets": "Forsworn Gauntlets",
+                    "boots": "Forsworn Boots"
+                },
+                {
+                    "name": "Scaled",
+                    "weapons": ["Iron", "Steel"],
+                    "cuirass": "Scaled Armor",
+                    "helmet": "Scaled Helmet",
+                    "gauntlets": "Scaled Bracers",
+                    "boots": "Scaled Boots"
+                }
+            ],
+            "high": [
+                {
+                    "name": "Elven",
+                    "weapons": ["Elven"],
+                    "cuirass": "Elven Armor",
+                    "helmet": "Elven Helmet",
+                    "gauntlets": "Elven Gauntlets",
+                    "boots": "Elven Boots",
+                    "shield": "Elven Shield"
+                },
+                {
+                    "name": "Glass",
+                    "weapons": ["Glass"],
+                    "cuirass": "Glass Armor",
+                    "helmet": "Glass Helmet",
+                    "gauntlets": "Glass Gauntlets",
+                    "boots": "Glass Boots",
+                    "shield": "Glass Shield"
+                }
+            ],
+            "very high": [
+                {
+                    "name": "Stalhrim Light",
+                    "weapons": ["Stalhrim"],
+                    "cuirass": "Stalhrim Light Armor",
+                    "helmet": "Stalhrim Light Helmet",
+                    "gauntlets": "Stalhrim Light Bracers",
+                    "boots": "Stalhrim Light Boots",
+		    "shield": "Stalhrim Shield"
+                },
+                {
+                    "name": "Dragonscale",
+                    "weapons": ["Dragonbone"],
+                    "cuirass": "Dragonscale Armor",
+                    "helmet": "Dragonscale Helmet",
+                    "gauntlets": "Dragonscale Gauntlets",
+                    "boots": "Dragonscale Boots",
+                    "shield": "Dragonscale Shield"
+                }
+            ]
+        }
+    },
+    "weapons": {
+        "very low": [
+            {
+                "material": "Iron",
+                "items": {
+                    "Dagger": "Iron Dagger",
+                    "Sword": "Iron Sword",
+                    "War Axe": "Iron War Axe",
+                    "Mace": "Iron Mace",
+                    "Greatsword": "Iron Greatsword",
+                    "Battleaxe": "Iron Battleaxe",
+                    "Warhammer": "Iron Warhammer",
+                    "Bow": "Hunting Bow",
+                    "Ammo": "Iron Arrow"
+                }
+            },
+            {
+                "material": "Steel",
+                "items": {
+                    "Dagger": "Steel Dagger",
+                    "Sword": "Steel Sword",
+                    "War Axe": "Steel War Axe",
+                    "Mace": "Steel Mace",
+                    "Greatsword": "Steel Greatsword",
+                    "Battleaxe": "Steel Battleaxe",
+                    "Warhammer": "Steel Warhammer",
+                    "Bow": "Long Bow",
+                    "Ammo": "Steel Arrow"
+                }
+            }
+        ],
+        "low": [
+            {
+                "material": "Silver",
+                "items": {
+                    "Sword": "Silver Sword",
+                    "Greatsword": "Silver Greatsword"
+                }
+            },
+            {
+                "material": "Dwarven",
+                "items": {
+                    "Dagger": "Dwarven Dagger",
+                    "Sword": "Dwarven Sword",
+                    "War Axe": "Dwarven War Axe",
+                    "Mace": "Dwarven Mace",
+                    "Greatsword": "Dwarven Greatsword",
+                    "Battleaxe": "Dwarven Battleaxe",
+                    "Warhammer": "Dwarven Warhammer",
+                    "Bow": "Dwarven Bow",
+                    "Ammo": "Dwarven Arrow"
+                }
+            }
+        ],
+        "medium": [
+            {
+                "material": "Orcish",
+                "items": {
+                    "Dagger": "Orcish Dagger",
+                    "Sword": "Orcish Sword",
+                    "War Axe": "Orcish War Axe",
+                    "Mace": "Orcish Mace",
+                    "Greatsword": "Orcish Greatsword",
+                    "Battleaxe": "Orcish Battleaxe",
+                    "Warhammer": "Orcish Warhammer",
+                    "Bow": "Orcish Bow",
+                    "Ammo": "Orcish Arrow"
+                }
+            },
+            {
+                "material": "Forsworn",
+                "items": {
+                    "Sword": "Forsworn Sword",
+                    "War Axe": "Forsworn Axe",
+                    "Bow": "Forsworn Bow",
+                    "Ammo": "Forsworn Arrow"
+                }
+            },
+            {
+                "material": "Elven",
+                "items": {
+                    "Dagger": "Elven Dagger",
+                    "Sword": "Elven Sword",
+                    "War Axe": "Elven War Axe",
+                    "Mace": "Elven Mace",
+                    "Greatsword": "Elven Greatsword",
+                    "Battleaxe": "Elven Battleaxe",
+                    "Warhammer": "Elven Warhammer",
+                    "Bow": "Elven Bow",
+                    "Ammo": "Elven Arrow"
+                }
+            }
+        ],
+        "high": [
+            {
+                "material": "Nordic",
+                "items": {
+                    "Dagger": "Nordic Dagger",
+                    "Sword": "Nordic Sword",
+                    "War Axe": "Nordic War Axe",
+                    "Mace": "Nordic Mace",
+                    "Greatsword": "Nordic Greatsword",
+                    "Battleaxe": "Nordic Battleaxe",
+                    "Warhammer": "Nordic Warhammer",
+                    "Bow": "Nordic Bow",
+                    "Ammo": "Nordic Arrow"
+                }
+            },
+            {
+                "material": "Glass",
+                "items": {
+                    "Dagger": "Glass Dagger",
+                    "Sword": "Glass Sword",
+                    "War Axe": "Glass War Axe",
+                    "Mace": "Glass Mace",
+                    "Greatsword": "Glass Greatsword",
+                    "Battleaxe": "Glass Battleaxe",
+                    "Warhammer": "Glass Warhammer",
+                    "Bow": "Glass Bow",
+                    "Ammo": "Glass Arrow"
+                }
+            }
+        ],
+        "very high": [
+            {
+                "material": "Stalhrim",
+                "items": {
+                    "Dagger": "Stalhrim Dagger",
+                    "Sword": "Stalhrim Sword",
+                    "War Axe": "Stalhrim War Axe",
+                    "Mace": "Stalhrim Mace",
+                    "Greatsword": "Stalhrim Greatsword",
+                    "Battleaxe": "Stalhrim Battleaxe",
+                    "Warhammer": "Stalhrim Warhammer"
+                }
+            },
+            {
+                "material": "Ebony",
+                "items": {
+                    "Dagger": "Ebony Dagger",
+                    "Sword": "Ebony Sword",
+                    "War Axe": "Ebony War Axe",
+                    "Mace": "Ebony Mace",
+                    "Greatsword": "Ebony Greatsword",
+                    "Battleaxe": "Ebony Battleaxe",
+                    "Warhammer": "Ebony Warhammer",
+                    "Bow": "Ebony Bow",
+                    "Ammo": "Ebony Arrow"
+                }
+            },
+            {
+                "material": "Daedric",
+                "items": {
+                    "Dagger": "Daedric Dagger",
+                    "Sword": "Daedric Sword",
+                    "War Axe": "Daedric War Axe",
+                    "Mace": "Daedric Mace",
+                    "Greatsword": "Daedric Greatsword",
+                    "Battleaxe": "Daedric Battleaxe",
+                    "Warhammer": "Daedric Warhammer",
+                    "Bow": "Daedric Bow",
+                    "Ammo": "Daedric Arrow"
+                }
+            },
+            {
+                "material": "Dragonbone",
+                "items": {
+                    "Dagger": "Dragonbone Dagger",
+                    "Sword": "Dragonbone Sword",
+                    "War Axe": "Dragonbone War Axe",
+                    "Mace": "Dragonbone Mace",
+                    "Greatsword": "Dragonbone Greatsword",
+                    "Battleaxe": "Dragonbone Battleaxe",
+                    "Warhammer": "Dragonbone Warhammer",
+                    "Bow": "Dragonbone Bow",
+                    "Ammo": "Dragonbone Arrow"
+                }
+            }
+        ]
+    },
+    "health_jewelry": [
+        {
+            "from_level": 1,
+            "items": ["Ring of Minor Health", "Necklace of Minor Health"]
+        },
+        {
+            "from_level": 8,
+            "items": ["Ring of Health", "Necklace of Health"]
+        },
+        {
+            "from_level": 16,
+            "items": ["Ring of Major Health", "Necklace of Major Health"]
+        },
+        {
+            "from_level": 24,
+            "items": ["Ring of Eminent Health", "Necklace of Eminent Health"]
+        },
+        {
+            "from_level": 32,
+            "items": ["Ring of Extreme Health", "Necklace of Extreme Health"]
+        },
+        {
+            "from_level": 40,
+            "items": ["Ring of Peerless Health", "Necklace of Peerless Health"]
+        }
+    ],
+    "tempering": {
+        "chance": 0.5,
+        "value_by_bucket": { "very low": 1.1, "low": 1.2, "medium": 1.3, "high": 1.4, "very high": 1.5 }
+    },
+    "staves": {
+        "Fire": [
+            "Staff of Flames",
+            "Staff of Firebolts",
+            "Staff of Fireballs",
+            "Staff of Incineration"
+        ],
+        "Frost": [
+            "Staff of Frostbite",
+            "Staff of Ice Spikes",
+            "Staff of Ice Storms",
+            "Staff of Icy Spear"
+        ],
+        "Shock": [
+            "Staff of Sparks",
+            "Staff of Lightning Bolts",
+            "Staff of Chain Lightning",
+            "Staff of Thunderbolts"
+        ]
+    },
+    "staff_strength_by_bucket": {
+        "very low": 1,
+        "low": 2,
+        "medium": 3,
+        "high": 3,
+        "very high": 4
+    },
+    "ammo_weights_by_bucket": {
+        "very low": { "Critical": 25, "Low": 70, "Medium": 5 },
+        "low": { "Critical": 5, "Low": 55, "Medium": 40 },
+        "medium": { "Low": 5, "Medium": 55, "High": 40 },
+        "high": { "Medium": 15, "High": 85 },
+        "very high": { "High": 100 }
+    },
+    "ammo_buckets": [
+        {
+            "name": "None",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "name": "Critical",
+            "min": 1,
+            "max": 9
+        },
+        {
+            "name": "Low",
+            "min": 10,
+            "max": 19
+        },
+        {
+            "name": "Medium",
+            "min": 20,
+            "max": 49
+        },
+        {
+            "name": "High",
+            "min": 50,
+            "max": 150
+        }
+    ]
+}

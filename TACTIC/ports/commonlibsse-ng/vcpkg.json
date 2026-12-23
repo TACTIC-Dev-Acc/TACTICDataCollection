@@ -1,23 +1,22 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg/master/scripts/vcpkg.schema.json",
   "name": "commonlibsse-ng",
-  "version-date": "2023-05-12",
-  "port-version": 0,
-  "description": "A reverse engineered resource for developing SKSE plugins for Skyrim Special Edition/VR",
-  "homepage": "https://github.com/alandtse/CommonLibVR",
-  "license": "GPL-3.0-only WITH LicenseRef-CommonLibVR-Exceptions",
+  "version-semver": "14.0.0",
+  "port-version": 1,
+  "description": "A reverse engineered resource for developing SKSE plugins for Skyrim Special Edition/AE (pinned for 1.7.x support)",
+  "homepage": "https://github.com/alandtse/CommonLibSSE-NG",
+  "license": "GPL-3.0-or-later",
   "supports": "windows & x64",
   "dependencies": [
     {
       "name": "vcpkg-cmake-config",
       "host": true
     },
-    "boost-stl-interfaces",
-    "fmt",
-    "rsm-binary-io",
-    "spdlog",
-    "xbyak",
+    "directxmath",
     "directxtk",
-    "rapidcsv"
+    "fmt",
+    "rapidcsv",
+    "spdlog",
+    "xbyak"
   ]
 }

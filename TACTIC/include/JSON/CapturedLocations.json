@@ -1,0 +1,1211 @@
+[
+  {
+    "cell": "Skyrim.esm|0x000161F6",
+    "cell_editor_id": "KolskeggrMine01",
+    "cell_name": "Kolskeggr Mine",
+    "id": "loc_001",
+    "location_name": "Kolskeggr Mine",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.465,
+        "heading_degrees": 313.1,
+        "pos": [
+          -1388.4,
+          116.9,
+          278.0
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_002",
+    "location_name": "Hag Rock Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 6.103,
+        "heading_degrees": 349.7,
+        "pos": [
+          -171569.4,
+          -15106.3,
+          2018.3
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_003",
+    "location_name": "Druadach Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 2.617,
+        "heading_degrees": 149.9,
+        "pos": [
+          -153813.1,
+          59944.5,
+          -6749.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_005",
+    "location_name": "Karthspire",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.543,
+        "heading_degrees": 31.1,
+        "pos": [
+          -129610.7,
+          6209.1,
+          -8255.1
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_006",
+    "location_name": "Lost Valley Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.922,
+        "heading_degrees": 52.8,
+        "pos": [
+          -90732.0,
+          -31779.7,
+          -3158.3
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_009",
+    "location_name": "Red Eagle Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 2.247,
+        "heading_degrees": 128.7,
+        "pos": [
+          -126788.2,
+          16426.8,
+          -5059.7
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_010",
+    "location_name": "Serpent's Bluff Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 4.659,
+        "heading_degrees": 267.0,
+        "pos": [
+          -94300.5,
+          -5219.2,
+          1107.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_012",
+    "location_name": "Bleakwind Bluff",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.862,
+        "heading_degrees": 49.4,
+        "pos": [
+          -104626.7,
+          12743.9,
+          -430.4
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x000AA20C",
+    "cell_editor_id": "LiarsRetreat01",
+    "cell_name": "Liar's Retreat",
+    "id": "loc_013",
+    "location_name": "Liar's Retreat",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.014,
+        "heading_degrees": 0.8,
+        "pos": [
+          1063.0,
+          -3421.7,
+          -6.0
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_014",
+    "location_name": "Bruca's Leap Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.679,
+        "heading_degrees": 38.9,
+        "pos": [
+          -126370.4,
+          62904.9,
+          -9031.3
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_015",
+    "location_name": "Deepwood Redoubt",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 3.569,
+        "heading_degrees": 204.5,
+        "pos": [
+          -132484.2,
+          82181.7,
+          -6032.2
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_017",
+    "location_name": "",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.62,
+        "heading_degrees": 322.0,
+        "pos": [
+          -117523.0,
+          129065.3,
+          -13843.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_018",
+    "location_name": "Fort Hraggstad",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.456,
+        "heading_degrees": 312.6,
+        "pos": [
+          -110135.6,
+          112062.8,
+          -5418.9
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_019",
+    "location_name": "Ironback Hideout",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 4.023,
+        "heading_degrees": 230.5,
+        "pos": [
+          -90701.1,
+          114277.9,
+          -3954.3
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x000151F6",
+    "cell_editor_id": "WolfskullCave01",
+    "cell_name": "Wolfskull Cave",
+    "id": "loc_020",
+    "location_name": "Wolfskull Cave",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.193,
+        "heading_degrees": 297.5,
+        "pos": [
+          -663.3,
+          1988.8,
+          -414.2
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x000AC5D2",
+    "cell_editor_id": "WolfSkullCave02",
+    "cell_name": "Wolfskull Ruins",
+    "id": "loc_021",
+    "location_name": "Wolfskull Cave",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 4.893,
+        "heading_degrees": 280.4,
+        "pos": [
+          -1260.0,
+          -2199.3,
+          616.1
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x000BA599",
+    "cell_editor_id": "BrokenOarGrotto01",
+    "cell_name": "Broken Oar Grotto",
+    "id": "loc_022",
+    "location_name": "Broken Oar Grotto",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.584,
+        "heading_degrees": 90.8,
+        "pos": [
+          460.9,
+          2859.7,
+          7581.9
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_023",
+    "location_name": "Dainty Sload",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 2.876,
+        "heading_degrees": 164.8,
+        "pos": [
+          -52502.4,
+          124715.4,
+          -13841.7
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_024",
+    "location_name": "Fort Snowhawk",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.749,
+        "heading_degrees": 42.9,
+        "pos": [
+          -59495.6,
+          66995.0,
+          -12453.0
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_025",
+    "location_name": "Robber's Gorge",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.52,
+        "heading_degrees": 29.8,
+        "pos": [
+          -81744.3,
+          45017.5,
+          -12359.3
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x00015233",
+    "cell_editor_id": "Orotheim01",
+    "cell_name": "Orotheim",
+    "id": "loc_026",
+    "location_name": "Orotheim",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.322,
+        "heading_degrees": 75.7,
+        "pos": [
+          -3247.3,
+          321.9,
+          -89.5
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_027",
+    "location_name": "Swindler's Den",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.301,
+        "heading_degrees": 74.6,
+        "pos": [
+          -46471.6,
+          1740.5,
+          -6559.5
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_028",
+    "location_name": "Knifepoint Ridge",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 3.079,
+        "heading_degrees": 176.4,
+        "pos": [
+          -69349.9,
+          -64011.7,
+          1930.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_029",
+    "location_name": "Cracked Tusk Keep",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 3.869,
+        "heading_degrees": 221.7,
+        "pos": [
+          -53741.0,
+          -86275.1,
+          -2544.1
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x00016EA1",
+    "cell_editor_id": "BloodletThrone01",
+    "cell_name": "Bloodlet Throne",
+    "id": "loc_030",
+    "location_name": "Bloodlet Throne",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.042,
+        "heading_degrees": 2.4,
+        "pos": [
+          1023.9,
+          -1890.4,
+          1033.4
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x00047817",
+    "cell_editor_id": "SkyboundPass01",
+    "cell_name": "Skybound Watch Pass",
+    "id": "loc_031",
+    "location_name": "North Skybound Watch",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 6.256,
+        "heading_degrees": 358.4,
+        "pos": [
+          -1556.6,
+          -11643.5,
+          -1292.8
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_032",
+    "location_name": "Southfringe Sanctum",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 2.746,
+        "heading_degrees": 157.3,
+        "pos": [
+          31668.2,
+          -105700.5,
+          16739.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x00015268",
+    "cell_editor_id": "HaemarsShame01",
+    "cell_name": "Haemar's Cavern",
+    "id": "loc_033",
+    "location_name": "Haemar's Shame",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 3.247,
+        "heading_degrees": 186.0,
+        "pos": [
+          4061.3,
+          1764.0,
+          -331.3
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_034",
+    "location_name": "Treva's Watch",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.84,
+        "heading_degrees": 334.6,
+        "pos": [
+          112557.3,
+          -83744.9,
+          10959.0
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_037",
+    "location_name": "Broken Helm Hollow",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.213,
+        "heading_degrees": 298.7,
+        "pos": [
+          191995.2,
+          -109711.6,
+          10614.2
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x00015201",
+    "cell_editor_id": "TolvaldsCave01",
+    "cell_name": "Tolvald's Cave",
+    "id": "loc_039",
+    "location_name": "Tolvald's Cave",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 4.683,
+        "heading_degrees": 268.3,
+        "pos": [
+          930.0,
+          -3372.3,
+          -22.7
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x0001522F",
+    "cell_editor_id": "Pinewatch01",
+    "cell_name": "Pinewatch",
+    "id": "loc_041",
+    "location_name": "Pinewatch",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 6.143,
+        "heading_degrees": 352.0,
+        "pos": [
+          714.1,
+          1543.7,
+          -383.6
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x00015251",
+    "cell_editor_id": "LostKnifeHideout01",
+    "cell_name": "Lost Knife Cave",
+    "id": "loc_042",
+    "location_name": "Lost Knife Hideout",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.991,
+        "heading_degrees": 343.2,
+        "pos": [
+          4270.4,
+          -459.2,
+          -1635.0
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_043",
+    "location_name": "Valtheim Towers",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.945,
+        "heading_degrees": 54.1,
+        "pos": [
+          73772.3,
+          -3383.3,
+          -4410.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_044",
+    "location_name": "White River Watch",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.969,
+        "heading_degrees": 55.5,
+        "pos": [
+          40424.2,
+          -15386.8,
+          -2340.0
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_045",
+    "location_name": "Fort Greymoor",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.967,
+        "heading_degrees": 341.9,
+        "pos": [
+          -12296.3,
+          -11480.9,
+          -6004.2
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x00015224",
+    "cell_editor_id": "RedoransRetreat01",
+    "cell_name": "Redoran's Retreat",
+    "id": "loc_046",
+    "location_name": "Redoran's Retreat",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.065,
+        "heading_degrees": 3.7,
+        "pos": [
+          -515.0,
+          1377.6,
+          -117.8
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_047",
+    "location_name": "",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.701,
+        "heading_degrees": 40.2,
+        "pos": [
+          -106.9,
+          12572.9,
+          -5960.9
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_048",
+    "location_name": "Halted Stream Camp",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.213,
+        "heading_degrees": 298.7,
+        "pos": [
+          18345.0,
+          17832.6,
+          -4416.4
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_049",
+    "location_name": "Fellglow Keep",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.085,
+        "heading_degrees": 4.9,
+        "pos": [
+          64025.4,
+          6164.3,
+          -943.9
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_053",
+    "location_name": "Fort Dunstad",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 3.679,
+        "heading_degrees": 210.8,
+        "pos": [
+          31294.8,
+          64446.1,
+          -9216.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x000151F4",
+    "cell_editor_id": "Yngvild01",
+    "cell_name": "Yngvild",
+    "id": "loc_054",
+    "location_name": "Yngvild",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.506,
+        "heading_degrees": 86.3,
+        "pos": [
+          -6804.1,
+          3658.7,
+          2196.3
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_055",
+    "location_name": "Winter War",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.643,
+        "heading_degrees": 94.1,
+        "pos": [
+          169625.2,
+          65593.7,
+          -13153.8
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_056",
+    "location_name": "Traitor's Post",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.29,
+        "heading_degrees": 16.6,
+        "pos": [
+          162556.8,
+          36069.8,
+          -10463.1
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_057",
+    "location_name": "Morvunskar",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.062,
+        "heading_degrees": 3.6,
+        "pos": [
+          119596.2,
+          16573.3,
+          -10726.2
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_058",
+    "location_name": "Gallows Rock",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.14,
+        "heading_degrees": 294.5,
+        "pos": [
+          101925.9,
+          5218.3,
+          -8144.6
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_059",
+    "location_name": "Silverdrift Lair",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 6.165,
+        "heading_degrees": 353.2,
+        "pos": [
+          59428.2,
+          53522.3,
+          -8089.6
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_060",
+    "location_name": "Driftshade Sanctuary",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.749,
+        "heading_degrees": 100.2,
+        "pos": [
+          54118.1,
+          79823.7,
+          -4990.9
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x00015206",
+    "cell_editor_id": "StillbornCave01",
+    "cell_name": "Stillborn Cave",
+    "id": "loc_062",
+    "location_name": "Stillborn Cave",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 4.665,
+        "heading_degrees": 267.3,
+        "pos": [
+          724.6,
+          -2240.3,
+          -124.8
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_063",
+    "location_name": "Uttering Hills Camp",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 0.038,
+        "heading_degrees": 2.2,
+        "pos": [
+          102831.0,
+          16619.3,
+          -8221.0
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "cell": "Skyrim.esm|0x000152A8",
+    "cell_editor_id": "CragwallowSlope01",
+    "cell_name": "Cragwallow Slope",
+    "id": "loc_064",
+    "location_name": "Cragwallow Slope",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.571,
+        "heading_degrees": 90.0,
+        "pos": [
+          -2768.0,
+          1779.0,
+          1218.3
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x0001521C",
+    "cell_editor_id": "ShimmermistCave01",
+    "cell_name": "Shimmermist Cave",
+    "id": "loc_065",
+    "location_name": "Shimmermist Cave",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 1.622,
+        "heading_degrees": 92.9,
+        "pos": [
+          1343.2,
+          785.8,
+          -993.3
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "cell": "Skyrim.esm|0x000151F3",
+    "cell_editor_id": "SoljundsSinkhole01",
+    "cell_name": "Soljund's Sinkhole",
+    "id": "loc_066",
+    "location_name": "Soljund's Sinkhole",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 6.204,
+        "heading_degrees": 355.5,
+        "pos": [
+          41.2,
+          -1446.4,
+          866.1
+        ]
+      }
+    ],
+    "tags": [
+      "interior"
+    ],
+    "tested": false,
+    "worldspace": null
+  },
+  {
+    "id": "loc_067",
+    "location_name": "Embershard Mine",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 2.738,
+        "heading_degrees": 156.9,
+        "pos": [
+          8197.9,
+          -56890.3,
+          1378.9
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  },
+  {
+    "id": "loc_068",
+    "location_name": "",
+    "notes": "",
+    "spawns": [
+      {
+        "heading": 5.875,
+        "heading_degrees": 336.6,
+        "pos": [
+          -100945.2,
+          3388.1,
+          426.1
+        ]
+      }
+    ],
+    "tags": [
+      "exterior"
+    ],
+    "tested": false,
+    "worldspace": "Skyrim.esm|0x0000003C"
+  }
+]

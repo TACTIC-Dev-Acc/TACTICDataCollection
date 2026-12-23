@@ -1,0 +1,127 @@
+{
+    "notes": "Read again for every arena build. One spell per tier, lowest first, found in the game by its exact name. The tier a mage gets is the highest of the '<Tier> <School>' perks it has (Novice if none), and it learns the spell of that tier and of every tier below. 'retired' names spells that earlier versions gave out: they are only taken away from the player. A spell the game doesn't have is replaced by the one of the tier below. Destruction has one list per element; Conjuration's summons and Restoration's healing have one list each. Restoration's wards and Alteration's armor spells are known by every mage but a spellsword, by the same tier rule (the game has no ward above Greater Ward), and never held. A mage in Clothing also wears the robes of its school ('robes') and a hood ('hoods', one list for both schools), by the same tier rule, and the boots of 'boots'. Where the game has an enchanted and a plain item of one name, the enchanted one is taken. 'jewelry' is what every mage build, a spellsword too, also wears: the items of the last step whose 'from_level' the build has reached (the levels are those at which the game's own loot starts to give them). 'boots' is one record, written as plugin|form ID, because many items are called Boots: this one is the College of Winterhold's (ClothesMGBoots).",
+    "tiers": [
+        "Novice",
+        "Apprentice",
+        "Adept",
+        "Expert",
+        "Master"
+    ],
+    "robes": {
+        "Conjuration": [
+            "Novice Robes of Conjuration",
+            "Apprentice Robes of Conjuration",
+            "Adept Robes of Conjuration",
+            "Expert Robes of Conjuration",
+            "Master Robes of Conjuration"
+        ],
+        "Destruction": [
+            "Novice Robes of Destruction",
+            "Apprentice Robes of Destruction",
+            "Adept Robes of Destruction",
+            "Expert Robes of Destruction",
+            "Master Robes of Destruction"
+        ]
+    },
+    "hoods": [
+        "Novice Hood",
+        "Apprentice Hood",
+        "Adept Hood",
+        "Adept Hood",
+        "Adept Hood"
+    ],
+    "boots": "Skyrim.esm|0x0006B46C",
+    "jewelry": [
+        {
+            "from_level": 1,
+            "items": ["Ring of Minor Magicka", "Necklace of Minor Magicka"]
+        },
+        {
+            "from_level": 8,
+            "items": ["Ring of Magicka", "Necklace of Magicka"]
+        },
+        {
+            "from_level": 16,
+            "items": ["Ring of Major Magicka", "Necklace of Major Magicka"]
+        },
+        {
+            "from_level": 24,
+            "items": ["Ring of Eminent Magicka", "Necklace of Eminent Magicka"]
+        },
+        {
+            "from_level": 32,
+            "items": ["Ring of Extreme Magicka", "Necklace of Extreme Magicka"]
+        },
+        {
+            "from_level": 40,
+            "items": ["Ring of Peerless Magicka", "Necklace of Peerless Magicka"]
+        }
+    ],
+    "retired": [
+        "Dragonhide",
+        "Conjure Ash Guardian",
+        "Summon Arniel's Shade",
+        "Fire Storm",
+        "Blizzard",
+        "Lightning Storm"
+    ],
+    "spells": {
+        "Destruction": {
+            "Fire": [
+                "Flames",
+                "Firebolt",
+                "Fireball",
+                "Incinerate",
+                "Incinerate"
+            ],
+            "Frost": [
+                "Frostbite",
+                "Ice Spike",
+                "Ice Storm",
+                "Icy Spear",
+                "Icy Spear"
+            ],
+            "Shock": [
+                "Sparks",
+                "Lightning Bolt",
+                "Chain Lightning",
+                "Thunderbolt",
+                "Thunderbolt"
+            ]
+        },
+        "Conjuration": {
+            "Summon": [
+                "Conjure Familiar",
+                "Conjure Flame Atronach",
+                "Conjure Frost Atronach",
+                "Conjure Storm Atronach",
+                "Conjure Storm Atronach"
+            ]
+        },
+        "Restoration": {
+            "Healing": [
+                "Healing",
+                "Fast Healing",
+                "Close Wounds",
+                "Grand Healing",
+                "Grand Healing"
+            ],
+            "Ward": [
+                "Lesser Ward",
+                "Steadfast Ward",
+                "Greater Ward",
+                "Greater Ward",
+                "Greater Ward"
+            ]
+        },
+        "Alteration": {
+            "Armor": [
+                "Oakflesh",
+                "Stoneflesh",
+                "Ironflesh",
+                "Ebonyflesh",
+                "Ebonyflesh"
+            ]
+        }
+    }
+}
