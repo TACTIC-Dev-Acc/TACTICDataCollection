@@ -48,12 +48,12 @@ Before installing, please read and complete the [consent form](https://docs.goog
 4. Your character gets a random level, skills, perks, gear and potions, and is sent to a random combat location. The weapons, armor, arrows, restorative potions and food you carried are removed.
 5. Read the book again to move on to the **Next** build and location, or to **Return**.
 6. Helpful Information:
-   a. Archers and Mages always get a dagger to fall back to.
-   b. Mages always have access to Wards and Alteration Armor spells
-   c. Staff Mages always get filled Black Soul Gems
-   d. You always get Cure Disease Potions
-   e. You always get 100 Lockpicks and your Lockpicking level is set to 100
-   f. You always have access to at least one Healing spell
+   1. Archers and Mages always get a dagger to fall back to.
+   2. Mages always have access to Wards and Alteration Armor spells
+   3. Staff Mages always get filled Black Soul Gems
+   4. You always get Cure Disease Potions
+   5. You always get 100 Lockpicks and your Lockpicking level is set to 100
+   6. You always have access to at least one Healing spell
 
 **Always Return before you continue your own game.** Return loads the save made when you pressed **Start**, so everything since then is lost, but your collected combat data is kept.
 
