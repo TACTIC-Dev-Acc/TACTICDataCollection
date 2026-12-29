@@ -60,7 +60,7 @@ Before installing, please read and complete the [consent form](https://docs.goog
 
 **Recommended difficulty is either Adept or Expert**. If a dungeon is too easy or too hard, you are free to change the difficulty or read the book and move on to the next randomized location. 
 
-**Make sure that the plugin (TACTIC.esp) is enabled in your Mod Manager.
+**Make sure that the plugin (TACTIC.esp) is enabled in your Mod Manager.**
 
 # Bug or Crash Reporting
 1. Locate the **TACTIC.log** file located in **Documents\My Games\Skyrim Special Edition\SKSE** immediately after a crash if you believe it was caused by this mod. If you use [Crash Logger SSE AE VR - PDB support](https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=description) please also locate the latest crash report
