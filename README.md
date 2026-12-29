@@ -35,7 +35,8 @@ Before installing, please read and complete the [consent form](https://docs.goog
    2. You can enable them by modifying the relevant key in **TACTIC\SKSE\Plugins\TACTIC\TacticSettings.json** in the mod's folder, in which case please **DO NOT** use them in combat.
 3. Paralysis effects are disabled (apart from quest-specific moments).
 4. **PLEASE DO NOT USE CHEATS OR MODS THAT AFFECT COMBAT** (e.g. God Mode, or mods that add new abilities, such as dodges).
-5. Data uploading:
+5. **PLEASE USE FIRST-PERSON**
+6. Data uploading:
    1. Data is uploaded to a server automatically every 30 minutes or the first time a save file is loaded during a session. An internet connection is therefore required.
    2. You can delete the values in **TACTIC\SKSE\Plugins\TACTIC\UploadSettings.json** to prevent automatic uploads.
    3. In that case, please send your **CombatData.csv** file located in your **Skyrim Special Edition\Data\SKSE\Plugins\TACTIC** directory to **TACTICDataCollection@outlook.com** and **delete it immediately after** so that duplicate combats are never sent.
